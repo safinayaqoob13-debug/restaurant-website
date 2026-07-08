@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- skill:chrome -->
+<style>
+/* Credit line — bottom-right */
+.design-ui-credit {
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  font: 11px/1 system-ui, sans-serif;
+  color: rgba(128,128,128,0.5);
+  pointer-events: none;
+  z-index: 2147483647;
+  transition: opacity 0.4s ease;
+  user-select: none;
+  letter-spacing: 0.02em;
+}
+
+/* Hide chrome on touch devices */
+@media (hover: none) {
+  .design-ui-credit { display: none; }
+}
+
+/* Print fixes */
+@media print {
+  * {
+    transition: none !important;
+    animation: none !important;
+    box-shadow: none !important;
+  }
+  body {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .design-ui-credit { display: none !important; }
+}
+
+</style>
+<script>
+(function () {
+    // Design-ui pages are single compositions, so the whole body is editable.
+    function markEditable() {
+        document.body.classList.add('artifact-editable');
+    }
+
+    // Credit badge with idle-fade. Hover devices only.
+    function initChromeUI() {
+        if (!matchMedia('(hover: hover)').matches) return;
+
+        var credit = document.createElement('div');
+        credit.className = 'design-ui-credit';
+        credit.setAttribute('aria-hidden', 'true');
+        credit.innerHTML = '\u{1F49C} by ClickUp Brain';
+        document.body.appendChild(credit);
+
+        var timer = null;
+        var fade = function (out) { credit.style.opacity = out ? '0' : ''; };
+        fade(true);
+        var show = function () {
+            fade(false);
+            clearTimeout(timer);
+            timer = setTimeout(function () { fade(true); }, 3000);
+        };
+        document.addEventListener('mousemove', show);
+        show();
+    }
+
+    function init() {
+        markEditable();
+        initChromeUI();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
+
+</script>
+<!-- /skill:chrome -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flavour House | Fine Dining Restaurant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #C9A96E;
+            --gold-dark: #B8944F;
+            --dark: #1A1A1A;
+            --dark-light: #2A2A2A;
+            --cream: #FAF8F5;
+            --text: #1A1A1A;
+            --text-light: #6B6B6B;
+            --text-muted: #9B9B9B;
+            --ease: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        button { border: none; cursor: pointer; font-family: inherit; }
+
+        /* NAV */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.4s var(--ease);
+        }
+
+        .nav.scrolled {
+            background: rgba(26,26,26,0.95);
+            backdrop-filter: blur(20px);
+            padding: 14px 40px;
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .nav-logo span { color: var(--gold); }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: rgba(255,255,255,0.7);
+            transition: color 0.2s;
+            letter-spacing: 0.02em;
+        }
+
+        .nav-links a:hover { color: var(--gold); }
+
+        .nav-reserve-btn {
+            padding: 10px 24px;
+            background: var(--gold);
+            color: var(--dark);
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 0.03em;
+            transition: all 0.3s var(--ease);
+        }
+
+        .nav-reserve-btn:hover {
+            background: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* HERO */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(180deg, rgba(26,26,26,0.7) 0%, rgba(26,26,26,0.4) 50%, rgba(26,26,26,0.8) 100%),
+                        linear-gradient(135deg, #2a1f0f, #1a1a2e, #0f1a0f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            color: #fff;
+        }
+
+        .hero-eyebrow {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            color: rgba(255,255,255,0.7);
+            max-width: 50ch;
+            margin: 0 auto 36px;
+            line-height: 1.7;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            letter-spacing: 0.02em;
+            transition: all 0.3s var(--ease);
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        .btn-gold:hover {
+            background: #fff;
+            transform: translateY(-2px);
+        }
+
+        .btn-ghost {
+            border: 1px solid rgba(255,255,255,0.3);
+            color: #fff;
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.4);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            animation: bob 2s ease-in-out infinite;
+        }
+
+        @keyframes bob {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(6px); }
+        }
+
+        /* ABOUT */
+        .about {
+            padding: 100px 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            width: 100%;
+            aspect-ratio: 4/5;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #d4c4a0, #e8dcc8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .about-text h2 {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            margin-bottom: 14px;
+            line-height: 1.8;
+        }
+
+        .about-features {
+            display: flex;
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .about-feature {
+            text-align: center;
+        }
+
+        .about-feature-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .about-feature-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* MENU */
+        .menu {
+            padding: 100px 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+            margin-bottom: 8px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .menu-categories {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 36px;
+            flex-wrap: wrap;
+        }
+
+        .menu-cat-btn {
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            background: transparent;
+            border: 1px solid var(--text-muted);
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .menu-cat-btn.active, .menu-cat-btn:hover {
+            background: var(--dark);
+            color: #fff;
+            border-color: var(--dark);
+        }
+
+        .menu-items {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            border-radius: 12px;
+            background: #fff;
+            border: 1px solid rgba(0,0,0,0.04);
+            transition: all 0.3s var(--ease);
+        }
+
+        .menu-item:hover {
+            box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+            transform: translateY(-2px);
+        }
+
+        .menu-item-img {
+            width: 64px;
+            height: 64px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #f3ede3, #e8dcc8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .menu-item-content {
+            flex: 1;
+        }
+
+        .menu-item-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .menu-item-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .menu-item-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gold-dark);
+            flex-shrink: 0;
+        }
+
+        /* RESERVATION */
+        .reservation {
+            padding: 100px 40px;
+            background: var(--dark);
+            color: #fff;
+        }
+
+        .reservation-inner {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .reservation h2 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .reservation > .reservation-inner > p {
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 36px;
+        }
+
+        .res-desc {
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 36px;
+        }
+
+        .res-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .res-input {
+            padding: 14px 18px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .res-input:focus {
+            border-color: var(--gold);
+        }
+
+        .res-input::placeholder {
+            color: rgba(255,255,255,0.35);
+        }
+
+        .res-input.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .res-submit {
+            grid-column: 1 / -1;
+            padding: 14px;
+            border-radius: 8px;
+            background: var(--gold);
+            color: var(--dark);
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s var(--ease);
+            border: none;
+        }
+
+        .res-submit:hover {
+            background: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* TESTIMONIALS */
+        .reviews {
+            padding: 100px 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .review-card {
+            padding: 28px;
+            border-radius: 14px;
+            background: #fff;
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+
+        .review-stars {
+            color: var(--gold);
+            margin-bottom: 14px;
+            font-size: 0.9rem;
+        }
+
+        .review-text {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 16px;
+            font-style: italic;
+        }
+
+        .review-author {
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        /* FOOTER */
+        .footer {
+            padding: 60px 40px;
+            background: var(--dark);
+            color: rgba(255,255,255,0.5);
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 16px;
+        }
+
+        .footer-logo span { color: var(--gold); }
+
+        .footer-info {
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+
+        .footer-copy {
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .about { grid-template-columns: 1fr; padding: 60px 20px; }
+            .hero-btns { flex-direction: column; align-items: center; }
+            .res-form { grid-template-columns: 1fr; }
+            .menu { padding: 60px 20px; }
+            .reservation { padding: 60px 20px; }
+            .reviews { padding: 60px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav" id="navbar">
+        <a href="#" class="nav-logo">Flavour<span>House</span></a>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#reservation">Reservations</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+        </ul>
+        <a href="#reservation" class="nav-reserve-btn">Reserve a Table</a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-eyebrow">Est. 2018</p>
+            <h1>Where Every Dish Tells a Story</h1>
+            <p class="hero-desc">Experience culinary artistry crafted with locally sourced ingredients, served in an atmosphere that celebrates the joy of fine dining.</p>
+            <div class="hero-btns">
+                <a href="#menu" class="btn btn-gold">Explore Menu</a>
+                <a href="#reservation" class="btn btn-ghost">Book a Table</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">Scroll Down ↓</div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="about-image">🍽️</div>
+        <div class="about-text">
+            <h2>Crafted with Passion</h2>
+            <p>At Flavour House, every plate is a canvas and every ingredient has a purpose. Our chefs blend traditional techniques with modern innovation to deliver unforgettable dining experiences.</p>
+            <p>From farm-fresh vegetables to premium cuts, we source only the finest ingredients from local producers who share our commitment to quality.</p>
+            <div class="about-features">
+                <div class="about-feature">
+                    <div class="about-feature-num">8+</div>
+                    <div class="about-feature-label">Years Experience</div>
+                </div>
+                <div class="about-feature">
+                    <div class="about-feature-num">50+</div>
+                    <div class="about-feature-label">Menu Items</div>
+                </div>
+                <div class="about-feature">
+                    <div class="about-feature-num">15K+</div>
+                    <div class="about-feature-label">Happy Guests</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="menu" id="menu">
+        <div class="section-header">
+            <h2>Our Menu</h2>
+            <p>Curated flavours for every palate</p>
+        </div>
+        <div class="menu-categories">
+            <button class="menu-cat-btn active" data-cat="all">All</button>
+            <button class="menu-cat-btn" data-cat="starters">Starters</button>
+            <button class="menu-cat-btn" data-cat="mains">Mains</button>
+            <button class="menu-cat-btn" data-cat="desserts">Desserts</button>
+        </div>
+        <div class="menu-items" id="menuItems">
+            <div class="menu-item" data-category="starters">
+                <div class="menu-item-img">🥗</div>
+                <div class="menu-item-content">
+                    <h3 class="menu-item-name">Caesar Salad</h3>
+                    <p class="menu-item-desc">Crisp romaine, parmesan, croutons, house dressing</p>
+                </div>
+                <span class="menu-item-price">$14</span>
+            </div>
+            <div class="menu-item" data-category="starters">
+                <div class="menu-item-img">🍤</div>
+                <div class="menu-item-content">
+                    <h3 class="menu-item-name">Garlic Prawns</h3>
+                    <p class="menu-item-desc">Tiger prawns, chili butter, toasted sourdough</p>
+                </div>
+                <span class="menu-item-price">$18</span>
+            </div>
+            <div class="menu-item" data-category="mains">
+                <div class="menu-item-img">🥩</div>
+                <div class="menu-item-content">
+                    <h3 class="menu-item-name">Wagyu Steak</h3>
+                    <p class="menu-item-desc">A5 wagyu, truffle jus, roasted vegetables</p>
+                </div>
+                <span class="menu-item-price">$58</span>
+            </div>
+            <div class="menu-item" data-category="mains">
+                <div class="menu-item-img">🍝</div>
+                <div class="menu-item-content">
+                    <h3 class="menu-item-name">Truffle Pasta</h3>
+                    <p class="menu-item-desc">Fresh tagliatelle, black truffle, pecorino, egg yolk</p>
+                </div>
+                <span class="menu-item-price">$32</span>
+            </div>
+            <div class="menu-item" data-category="mains">
+                <div class="menu-item-img">🐟</div>
+                <div class="menu-item-content">
+                    <h3 class="menu-item-name">Pan-Seared Salmon</h3>
+                    <p class="menu-item-desc">Atlantic salmon, dill cream, asparagus, lemon</p>
+                </div>
+                <span class="menu-item-price">$36</span>
+            </div>
+            <div class="menu-item" data-category="desserts">
+                <div class="menu-item-img">🍫</div>
+                <div class="menu-item-content">
+                    <h3 class="menu-item-name">Chocolate Fondant</h3>
+                    <p class="menu-item-desc">Molten center, vanilla bean ice cream, gold leaf</p>
+                </div>
+                <span class="menu-item-price">$16</span>
+            </div>
+            <div class="menu-item" data-category="desserts">
+                <div class="menu-item-img">🍰</div>
+                <div class="menu-item-content">
+                    <h3 class="menu-item-name">Tiramisu</h3>
+                    <p class="menu-item-desc">Classic Italian, mascarpone, espresso, cocoa</p>
+                </div>
+                <span class="menu-item-price">$14</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="reservation" id="reservation">
+        <div class="reservation-inner">
+            <h2>Reserve Your Table</h2>
+            <p class="res-desc">Join us for an unforgettable evening. Book ahead to secure your preferred time.</p>
+            <form class="res-form" id="resForm">
+                <input type="text" class="res-input" placeholder="Your Name" required>
+                <input type="email" class="res-input" placeholder="Email Address" required>
+                <input type="date" class="res-input" required>
+                <input type="time" class="res-input" required>
+                <select class="res-input">
+                    <option value="" disabled selected>Number of Guests</option>
+                    <option>1-2 Guests</option>
+                    <option>3-4 Guests</option>
+                    <option>5-6 Guests</option>
+                    <option>7+ Guests</option>
+                </select>
+                <input type="tel" class="res-input" placeholder="Phone Number">
+                <textarea class="res-input full-width" placeholder="Special requests..." rows="3"></textarea>
+                <button type="submit" class="res-submit">Confirm Reservation</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="reviews" id="reviews">
+        <div class="section-header">
+            <h2>Guest Reviews</h2>
+            <p>What our guests are saying</p>
+        </div>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"The Wagyu steak was cooked to absolute perfection. The ambience and service made our anniversary truly special."</p>
+                <p class="review-author">Ayesha K.</p>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"Best fine dining experience in the city. The truffle pasta alone is worth the visit. Will definitely come back."</p>
+                <p class="review-author">Hassan R.</p>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"From the moment we walked in, every detail was perfect. The chocolate fondant is life-changing. 10 out of 10."</p>
+                <p class="review-author">Mira S.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-logo">Flavour<span>House</span></div>
+        <p class="footer-info">123 Culinary Street, Karachi, Pakistan</p>
+        <p class="footer-info">Open: Tue-Sun, 12:00 PM - 11:00 PM</p>
+        <p class="footer-copy">&copy; 2026 Flavour House. Built by Safina Yaqoob. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Navbar scroll
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Menu filter
+        document.querySelectorAll('.menu-cat-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.menu-cat-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const cat = btn.dataset.cat;
+                document.querySelectorAll('.menu-item').forEach(item => {
+                    if (cat === 'all' || item.dataset.category === cat) {
+                        item.style.display = 'flex';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Reservation form
+        document.getElementById('resForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('.res-submit');
+            btn.textContent = '✓ Reservation Confirmed!';
+            btn.style.background = '#10B981';
+            setTimeout(() => {
+                btn.textContent = 'Confirm Reservation';
+                btn.style.background = '';
+                e.target.reset();
+            }, 3000);
+        });
+
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.menu-item, .review-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(16px)';
+            el.style.transition = 'all 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
